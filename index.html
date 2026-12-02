@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ရေလာပြီ (YayLarPyi) – ဆိုင်ပိုင်ရှင်များအတွက် ကမ်းလှမ်းချက်</title>
+<style>
+  :root{--blue:#1769d6;--blue-d:#0f4fa6;--blue-l:#e8f1fd;--ink:#1c2430;--mute:#6b7685;--line:#e3e8ef;--ok:#1f9d55;--warn:#e08a00;--bad:#d64545;--bg:#f2f5f9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pyidaungsu","Noto Sans Myanmar","Padauk",system-ui,sans-serif;background:#dfe6ef;color:var(--ink);line-height:1.6;padding:24px}
+  h1{text-align:center;font-size:22px;margin-bottom:4px}
+  .sub{text-align:center;color:var(--mute);margin-bottom:28px;font-size:14px}
+  h2{text-align:center;margin:36px 0 18px;font-size:18px;color:var(--blue-d)}
+  .row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+  .cap{text-align:center;font-size:13px;color:var(--mute);margin-top:8px}
+  .phone{width:320px;height:640px;background:#fff;border-radius:34px;border:8px solid #1c2430;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .top{background:var(--blue);color:#fff;padding:16px 16px 14px}
+  .top small{opacity:.85;font-size:12px}
+  .top h3{font-size:18px;font-weight:600}
+  .body{flex:1;overflow-y:auto;background:var(--bg);padding:12px}
+  .nav{display:flex;border-top:1px solid var(--line);background:#fff}
+  .nav div{flex:1;text-align:center;padding:8px 0;font-size:11px;color:var(--mute)}
+  .nav div.on{color:var(--blue);font-weight:600}
+  .nav span{display:block;font-size:20px}
+  .card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid var(--line)}
+  .shop-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .shop-n{font-size:16px;font-weight:600}
+  .meta{font-size:12px;color:var(--mute)}
+  .price{font-size:18px;font-weight:700;color:var(--blue-d);white-space:nowrap}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;margin-right:4px}
+  .t-ok{background:#e3f6ea;color:var(--ok)}.t-off{background:#eee;color:#777}.t-warn{background:#fff1d6;color:var(--warn)}.t-bad{background:#fde6e6;color:var(--bad)}.t-blue{background:var(--blue-l);color:var(--blue-d)}
+  .btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:600;color:#fff;background:var(--blue);margin-top:8px;font-family:inherit}
+  .btn.ok{background:var(--ok)}.btn.bad{background:#fff;color:var(--bad);border:1px solid var(--bad)}.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  .btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin:6px 6px 0 0}
+  .lbl{font-size:13px;color:var(--mute);margin:10px 0 4px}
+  .field{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:15px}
+  textarea.field{width:100%;height:70px;font-family:inherit;resize:none}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0}
+  .stepper button{width:56px;height:56px;border-radius:50%;border:0;background:var(--blue-l);color:var(--blue-d);font-size:30px}
+  .stepper b{font-size:42px;min-width:56px;text-align:center}
+  .bottle{text-align:center;font-size:54px}
+  .total{display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding:10px 0;border-top:1px dashed var(--line);margin-top:8px}
+  .steps{display:flex;justify-content:space-between;margin:10px 0 4px}
+  .st{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+  .st i{display:block;width:26px;height:26px;border-radius:50%;background:#d6dde7;margin:0 auto 4px;color:#fff;font-style:normal;line-height:26px}
+  .st.done i{background:var(--ok)}.st.now i{background:var(--blue)}.st.now{color:var(--blue);font-weight:600}
+  .kpi{display:flex;gap:8px;margin-bottom:10px}
+  .kpi .card{flex:1;margin:0;text-align:center}
+  .kpi b{font-size:22px;display:block;color:var(--blue-d)}
+  .up{color:var(--ok);font-size:12px}.down{color:var(--bad);font-size:12px}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:6px}
+  .bars div{flex:1;background:var(--blue);border-radius:6px 6px 0 0;position:relative;min-height:6px}
+  .bars div.l{background:#9cc2f3}
+  .bars span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--mute)}
+  .bars{margin-bottom:24px}
+  .led{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .led:last-child{border:0}
+  .note{background:#fff8e1;border-radius:8px;padding:6px 8px;font-size:13px;margin-top:6px}
+  .switch{display:flex;justify-content:space-between;align-items:center}
+  .tog{width:46px;height:26px;border-radius:99px;background:var(--ok);position:relative}
+  .tog:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+  .ad{background:#fff;border:1px dashed #b5c0cf;border-radius:10px;text-align:center;padding:10px;font-size:12px;color:var(--mute);margin-bottom:10px}
+</style><style>
+  .prog{height:10px;background:#dbe3ee;border-radius:99px;overflow:hidden;margin:6px 0}
+  .prog i{display:block;height:100%;background:var(--blue)}
+  .prog.full i{background:var(--bad)}
+  .av{width:38px;height:38px;border-radius:50%;background:var(--blue-l);color:var(--blue-d);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  .flex{display:flex;align-items:center;gap:10px}
+  .grow{flex:1}
+  .big{font-size:22px;font-weight:700}
+  .hl{background:#fff3b0;border-left:5px solid var(--warn);border-radius:8px;padding:8px 10px;font-size:15px;font-weight:600;margin-top:8px}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  .sel{border:1px solid var(--blue);background:var(--blue-l);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--blue-d);display:inline-block}
+  .lock{background:#f0f0f0;color:#888}
+  .plan{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+  .plan.cur{border-color:var(--blue)}
+  table.t{width:100%;border-collapse:collapse;font-size:13px}
+  table.t th{text-align:left;color:var(--mute);font-weight:500;padding:4px 2px;border-bottom:1px solid var(--line)}
+  table.t td{padding:7px 2px;border-bottom:1px solid var(--line)}
+  table.t td.r,table.t th.r{text-align:right}
+</style>
+<style>
+  body{padding:0;background:#eef2f7}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,#0f4fa6,#1769d6);color:#fff;padding:60px 20px 56px;text-align:center}
+  .hero h1{font-size:34px;margin-bottom:10px;line-height:1.4}
+  .hero p{font-size:18px;opacity:.92;max-width:680px;margin:0 auto}
+  .hero .pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 16px;margin-bottom:16px;font-size:14px}
+  section.p{background:#fff;border-radius:18px;padding:30px 28px;margin:24px 0;box-shadow:0 2px 10px rgba(20,40,80,.06)}
+  section.p h2.ph{text-align:left;font-size:24px;margin:0 0 14px;color:var(--blue-d)}
+  section.p h2.ph small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-bottom:2px}
+  section.p p{font-size:16px;margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px}
+  .g{background:var(--bg);border-radius:14px;padding:16px}
+  .g .ic{font-size:30px}
+  .g b{display:block;font-size:17px;margin:4px 0}
+  .g span{font-size:14px;color:var(--mute)}
+  .bad-box{background:#fff3f3;border-left:5px solid var(--bad)}
+  .ok-box{background:#effaf3;border-left:5px solid var(--ok)}
+  ul.ck{list-style:none;margin:8px 0}
+  ul.ck li{padding:5px 0 5px 28px;position:relative;font-size:16px}
+  ul.ck li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+  table.pr{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+  table.pr th,table.pr td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  table.pr th{background:var(--blue-l);color:var(--blue-d)}
+  table.pr td.c{text-align:center}
+  .tl{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+  .tl div{flex:1;min-width:200px;border-top:5px solid var(--blue);background:var(--bg);border-radius:0 0 12px 12px;padding:12px 14px}
+  .tl b{display:block;color:var(--blue-d)}
+  .sample{background:#fff8e1;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
+  .scr-wrap .row{margin-bottom:10px}
+  .scr-wrap h2{margin:30px 0 14px}
+  .cta{background:linear-gradient(135deg,#0f4fa6,#1769d6);color:#fff;text-align:center}
+  .cta h2.ph{color:#fff;text-align:center}
+  .cta .box{background:rgba(255,255,255,.15);border-radius:12px;padding:14px;max-width:420px;margin:14px auto 0;font-size:17px;text-align:left}
+  footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 40px}
+  @media print{
+    body{background:#fff}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section.p{box-shadow:none;break-inside:avoid-page}
+    .phone{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="pill">ရေသန့်ဆိုင်ပိုင်ရှင်များအတွက် ကမ်းလှမ်းချက်</div>
+  <h1>💧 ရေလာပြီ <span style="font-size:20px;opacity:.85">(YayLarPyi)</span><br>ရေသန့်အော်ဒါ စီမံခန့်ခွဲမှု App</h1>
+  <p>ဖုန်းခေါ်မှာတာတွေ၊ စာအုပ်ထဲမှတ်တာတွေကို တစ်နေရာတည်းမှာ စုပြီး ရောင်းအား၊ ကြွေးစာရင်း၊ ပို့သူလစာကို ကိုယ်တိုင်မြင်ရမယ့် စနစ်</p>
+</div>
+
+<div class="wrap">
+
+<section class="p">
+  <h2 class="ph"><small>၁။ အခုအခြေအနေ</small>ရေသန့်လုပ်ငန်းမှာ ဒီပြဿနာတွေ ကြုံနေပါသလား</h2>
+  <div class="grid">
+    <div class="g bad-box"><div class="ic">📞</div><b>ဖုန်းခေါ်မှာတာတွေ မှတ်ဖို့မေ့</b><span>ပို့သူကို ပြောရတာ၊ အော်ဒါပျောက်တာ၊ မှားပို့တာ</span></div>
+    <div class="g bad-box"><div class="ic">📒</div><b>ကြွေးနဲ့ ဘူးအလွတ် စာအုပ်ထဲမှာ</b><span>ဘယ်သူဘယ်လောက်ကြွေး၊ ဘယ်နှဘူးပြန်ရစရာ မကိုက်</span></div>
+    <div class="g bad-box"><div class="ic">❓</div><b>ရောင်းအား တက်လား ကျလား မသိ</b><span>လကုန်မှ ခန့်မှန်းရတာ</span></div>
+    <div class="g bad-box"><div class="ic">🚲</div><b>ပို့သူတွေ စီမံရခက်</b><span>ဘယ်သူဘယ်နှဘူးပို့၊ လစာတွက်ရတာ ရှုပ်</span></div>
+  </div>
+</section>
+
+<section class="p">
+  <h2 class="ph"><small>၂။ ကျွန်ုပ်တို့ ကမ်းလှမ်းတာ</small>ရေလာပြီ — ရပ်ကွက်ရေသန့်အတွက် App တစ်ခု</h2>
+  <p>ဝယ်သူက ဖုန်းထဲက App (Link/QR scan လုပ်ရုံ၊ install မလို) ကနေ <b>ကိုယ်ကြိုက်တဲ့ ဆိုင်ကို ရွေး</b>ပြီး ရေဘူးအရေအတွက်၊ လိပ်စာ၊ မှတ်ချက် ထည့်မှာပါတယ်။ အော်ဒါက ဆိုင်ကို တိုက်ရိုက်ရောက်ပြီး ပို့သူဆီ ခွဲပေးနိုင်ပါတယ်။</p>
+  <ul class="ck">
+    <li>အော်ဒါတွေ မပျောက်တော့ဘူး၊ မှတ်ချက်ကို ပို့သူက ရှင်းရှင်းလင်းလင်း မြင်ရ</li>
+    <li>ဘယ်သူ ဘယ်နှဘူးမှာ၊ ဘယ်သူဘယ်နှဘူးပို့ အလိုအလျောက်ရေတွက်</li>
+    <li>ရောင်းအား ဒီနေ့/အပတ်/လ ဆိုင်ပိုင်ရှင်ကိုယ်တိုင် ကြည့်လို့ရ</li>
+    <li>ကြွေးနဲ့ ဘူးအလွတ်စာရင်းကို စာအုပ်ထက် လွယ်လွယ်ထိန်း</li>
+    <li>ဖုန်းနဲ့မှာတဲ့သူတွေကိုလည်း ဆိုင်ကနေ ကိုယ်စားထည့်ပေးလို့ရ (ဝယ်သူ App မသုံးတတ်လည်း ပြဿနာမရှိ)</li>
+  </ul>
+</section>
+
+<section class="p">
+  <h2 class="ph"><small>၃။ ဘယ်လိုအလုပ်လုပ်လဲ</small>အဆင့် ၄ ဆင့်</h2>
+  <div class="tl">
+    <div><b>၁။ ဝယ်သူ</b>ဆိုင်ရွေး၊ ဘူးအရေအတွက်ထည့်၊ မှတ်ချက်ရေး၊ အတည်ပြု</div>
+    <div><b>၂။ ဆိုင် Admin</b>အော်ဒါလက်ခံ၊ ပို့သူတစ်ယောက်ကို ခွဲပေး</div>
+    <div><b>၃။ ပို့သူ</b>ဒီနေ့စာရင်းကြည့်၊ ပို့၊ ငွေ/ကြွေး/ဘူးအလွတ် မှတ်</div>
+    <div><b>၄။ ဆိုင်ပိုင်ရှင်</b>ရောင်းအား၊ ကြွေး၊ လစာကို တစ်နေရာတည်းမှာ ကြည့်</div>
+  </div>
+</section>
+
+<section class="p scr-wrap">
+  <h2 class="ph"><small>၄။ App ပုံစံ (နမူနာ)</small>Screens များ</h2>
+  <p>အောက်က screen တွေက နမူနာပုံစံပါ။ နာမည်၊ ဈေးနှုန်းတွေက အတုဖြစ်ပါတယ်။ ဖုန်းအရွယ်အစားအတိုင်း ခလုတ်ကြီး၊ စာလုံးကြီး ဒီဇိုင်းလုပ်ထားပါတယ်။</p>
+  
+
+
+
+<h2>👤 ဝယ်သူ (Customer)</h2>
+<div class="row">
+
+  <!-- C1 shop list -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>ရေလာပြီ • 📍 ရပ်ကွက် (၅)</small><h3>ရေမှာမယ် – ဆိုင်ရွေးပါ</h3></div>
+      <div class="body">
+        <div class="ad">Google Ads နေရာ (Banner)</div>
+        <div class="card">
+          <div class="shop-h"><div><div class="shop-n">မြတ်သုခ ရေသန့်</div><div class="meta">⭐ 4.7 • ⏱ ၃၀ မိနစ်ခန့် • ၁.၂ km</div></div><div class="price">1,500</div></div>
+          <div style="margin-top:6px"><span class="tag t-ok">ဖွင့်နေ</span><span class="tag t-blue">အရင်မှာဖူး</span></div>
+          <button class="btn">ဒီဆိုင်ကမှာမယ်</button>
+        </div>
+        <div class="card">
+          <div class="shop-h"><div><div class="shop-n">ဧရာ ရေသန့်</div><div class="meta">⭐ 4.4 • ⏱ ၄၅ မိနစ်ခန့် • ၀.၈ km</div></div><div class="price">1,400</div></div>
+          <div style="margin-top:6px"><span class="tag t-ok">ဖွင့်နေ</span></div>
+          <button class="btn ghost">ဒီဆိုင်ကမှာမယ်</button>
+        </div>
+        <div class="card" style="opacity:.6">
+          <div class="shop-h"><div><div class="shop-n">ရွှေပင် ရေသန့်</div><div class="meta">ဒီနေ့ မပို့နိုင်ပါ</div></div><div class="price">1,500</div></div>
+          <div style="margin-top:6px"><span class="tag t-off">ပိတ်ထား</span></div>
+        </div>
+      </div>
+      <div class="nav"><div class="on"><span>🏠</span>ဆိုင်များ</div><div><span>📋</span>အော်ဒါများ</div><div><span>👤</span>ကျွန်ုပ်</div></div>
+    </div>
+    <div class="cap">၁။ ဆိုင်ရွေးစာမျက်နှာ</div>
+  </div>
+
+  <!-- C2 order (interactive) -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့်</small><h3>အော်ဒါတင်မယ်</h3></div>
+      <div class="body">
+        <div class="card">
+          <div class="bottle">🫙</div>
+          <div class="meta" style="text-align:center">ရေသန့်ဘူးကြီး 20L</div>
+          <div class="stepper"><button onclick="chg(-1)">−</button><b id="q">2</b><button onclick="chg(1)">+</button></div>
+          <div class="total"><span>စုစုပေါင်း</span><span id="tot">3,000 ကျပ်</span></div>
+        </div>
+        <div class="lbl">ပို့ရမယ့်နေရာ</div>
+        <div class="field">🏠 ဗိုလ်ချုပ်လမ်း၊ အိမ်အမှတ် ၄၅ <span style="color:var(--blue);float:right">ပြောင်း</span></div>
+        <div class="lbl">မှတ်ချက် (မလိုရင် ကျော်နိုင်)</div>
+        <textarea class="field">ဂိတ်ပေါက်ကနေ ချထားပေးပါ။ ဘူးအလွတ် ၂ဘူး ပြန်ယူသွားပါ။</textarea>
+        <div class="lbl">ငွေပေးချေမှု: <b>ပို့တဲ့အခါ ငွေသား</b> (သို့) ကြွေး</div>
+        <button class="btn">အော်ဒါအတည်ပြုမယ်</button>
+      </div>
+    </div>
+    <div class="cap">၂။ အော်ဒါတင် (ခလုတ်နှိပ်ကြည့်နိုင်)</div>
+  </div>
+
+  <!-- C3 status -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>အော်ဒါ #1042</small><h3>အော်ဒါအခြေအနေ</h3></div>
+      <div class="body">
+        <div class="card">
+          <div class="shop-n">မြတ်သုခ ရေသန့်</div>
+          <div class="meta">20L × 2 = 3,000 ကျပ်</div>
+          <div class="steps">
+            <div class="st done"><i>✓</i>လက်ခံပြီ</div>
+            <div class="st now"><i>🚲</i>လမ်းမှာ</div>
+            <div class="st"><i>3</i>ရောက်ပြီ</div>
+          </div>
+          <div class="note">💬 ဂိတ်ပေါက်ကနေ ချထားပေးပါ။ ဘူးအလွတ် ၂ဘူး ပြန်ယူသွားပါ။</div>
+        </div>
+        <button class="btn ghost">📞 ဆိုင်ကို ဖုန်းခေါ်မယ်</button>
+        <div class="lbl" style="margin-top:18px">အရင်အော်ဒါများ</div>
+        <div class="card">
+          <div class="led"><span>၂၈ အောက်တိုဘာ • ၃ ဘူး</span><span class="tag t-ok">ပို့ပြီး</span></div>
+          <div class="led"><span>၂၁ အောက်တိုဘာ • ၂ ဘူး</span><span class="tag t-ok">ပို့ပြီး</span></div>
+          <button class="btn sm ghost">🔁 ထပ်မှာမယ်</button>
+        </div>
+      </div>
+      <div class="nav"><div><span>🏠</span>ဆိုင်များ</div><div class="on"><span>📋</span>အော်ဒါများ</div><div><span>👤</span>ကျွန်ုပ်</div></div>
+    </div>
+    <div class="cap">၃။ အခြေအနေကြည့် + ထပ်မှာ</div>
+  </div>
+</div>
+
+<h2>🏪 ရောင်းသူ (ရေသန့်ဆိုင်)</h2>
+<div class="row">
+
+  <!-- S1 incoming -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့်</small><h3>ဒီနေ့ အော်ဒါများ</h3></div>
+      <div class="body">
+        <div class="card switch"><div><b>ဒီနေ့ ပို့နေပါတယ်</b><div class="meta">ပိတ်ရင် ဝယ်သူတွေ မမြင်ရ</div></div><div class="tog"></div></div>
+        <div class="card">
+          <div class="shop-h"><div class="shop-n">ဗိုလ်ချုပ်လမ်း ၄၅</div><span class="tag t-warn">အသစ်</span></div>
+          <div class="meta">ကိုအောင်မြင့် • 09 123 456 789</div>
+          <div style="font-size:20px;font-weight:700;margin:4px 0">20L × 2 <span class="meta">= 3,000</span></div>
+          <div class="note">💬 ဂိတ်ပေါက်ကနေ ချထားပေးပါ။ ဘူးအလွတ် ၂ဘူး ပြန်ယူပါ။</div>
+          <button class="btn ok">✅ လက်ခံမယ်</button>
+          <button class="btn bad">မပို့နိုင်ပါ</button>
+        </div>
+        <div class="card">
+          <div class="shop-h"><div class="shop-n">စည်ပင်လမ်း ၁၂</div><span class="tag t-blue">လမ်းမှာ</span></div>
+          <div class="meta">ဒေါ်မြင့် • 20L × 1 = 1,500</div>
+          <button class="btn">📦 ပို့ပြီးပြီ</button>
+        </div>
+      </div>
+      <div class="nav"><div class="on"><span>🔔</span>အော်ဒါ</div><div><span>📊</span>ရောင်းအား</div><div><span>📒</span>စာရင်း</div></div>
+    </div>
+    <div class="cap">၄။ ဆိုင် – အော်ဒါလက်ခံ</div>
+  </div>
+
+  <!-- S2 dashboard -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့်</small><h3>ရောင်းအား</h3></div>
+      <div class="body">
+        <div class="kpi">
+          <div class="card"><span class="meta">ဒီနေ့</span><b>24</b><span class="meta">ဘူး</span></div>
+          <div class="card"><span class="meta">ဒီအပတ်</span><b>138</b><span class="up">▲ 12%</span></div>
+          <div class="card"><span class="meta">ဒီလ</span><b>512</b><span class="down">▼ 4%</span></div>
+        </div>
+        <div class="card">
+          <b>နောက်ဆုံး ၇ ရက် (ဘူး)</b>
+          <div class="bars">
+            <div style="height:60%" class="l"><span>တနင်္လာ</span></div><div style="height:72%" class="l"><span>အင်္ဂါ</span></div>
+            <div style="height:55%" class="l"><span>ဗုဒ္ဓ</span></div><div style="height:85%" class="l"><span>ကြာ</span></div>
+            <div style="height:70%" class="l"><span>သော</span></div><div style="height:95%" class="l"><span>စနေ</span></div>
+            <div style="height:80%"><span>ဒီနေ့</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <b>ဝယ်သူအများဆုံး</b>
+          <div class="led"><span>ဒေါ်မြင့်</span><b>18 ဘူး</b></div>
+          <div class="led"><span>ကိုအောင်မြင့်</span><b>14 ဘူး</b></div>
+          <div class="led"><span>ဦးသန်း</span><b>11 ဘူး</b></div>
+        </div>
+        <div class="card"><b>ဝင်ငွေ (ဒီလ)</b><div class="price">768,000 ကျပ်</div></div>
+      </div>
+      <div class="nav"><div><span>🔔</span>အော်ဒါ</div><div class="on"><span>📊</span>ရောင်းအား</div><div><span>📒</span>စာရင်း</div></div>
+    </div>
+    <div class="cap">၅။ ဆိုင် – ရောင်းအား Dashboard</div>
+  </div>
+
+  <!-- S3 ledger -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့်</small><h3>ကြွေးနဲ့ ဘူးစာရင်း</h3></div>
+      <div class="body">
+        <div class="kpi">
+          <div class="card"><span class="meta">ကြွေးရစရာ</span><b>46,500</b></div>
+          <div class="card"><span class="meta">ဘူးအလွတ်ပြန်ရစရာ</span><b>37</b></div>
+        </div>
+        <div class="card">
+          <div class="led"><div><b>ဒေါ်မြင့်</b><div class="meta">စည်ပင်လမ်း ၁၂</div></div><div style="text-align:right"><b style="color:var(--bad)">9,000</b><div class="meta">ဘူး ၃</div></div></div>
+          <div class="led"><div><b>ဦးသန်း</b><div class="meta">ဗိုလ်ချုပ်လမ်း ၂၀</div></div><div style="text-align:right"><b style="color:var(--bad)">4,500</b><div class="meta">ဘူး ၂</div></div></div>
+          <div class="led"><div><b>ကိုအောင်မြင့်</b><div class="meta">ဗိုလ်ချုပ်လမ်း ၄၅</div></div><div style="text-align:right"><b style="color:var(--ok)">0</b><div class="meta">ဘူး ၂</div></div></div>
+        </div>
+        <button class="btn">+ ဖုန်းနဲ့မှာတာ ကိုယ်စားထည့်မယ်</button>
+        <button class="btn ghost">ငွေရပြီ မှတ်မယ်</button>
+      </div>
+      <div class="nav"><div><span>🔔</span>အော်ဒါ</div><div><span>📊</span>ရောင်းအား</div><div class="on"><span>📒</span>စာရင်း</div></div>
+    </div>
+    <div class="cap">၆။ ဆိုင် – ကြွေးနဲ့ ဘူးစာရင်း</div>
+  </div>
+</div>
+
+
+
+<h2>🛠 ဆိုင် Admin (စီမံခန့်ခွဲမှု)</h2>
+<div class="row">
+
+  <!-- A1 capacity + assign -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့် • Admin</small><h3>ဒီနေ့ ထုတ်နိုင်တဲ့ဘူး</h3></div>
+      <div class="body">
+        <div class="card">
+          <div class="shop-h"><span class="meta">ဒီနေ့ (၂ နိုဝင်ဘာ)</span><span class="tag t-ok">အော်ဒါလက်ခံနေ</span></div>
+          <div class="big">98 / 120 <span class="meta" style="font-size:14px">ဘူး</span></div>
+          <div class="prog"><i style="width:82%"></i></div>
+          <div class="meta">ကျန် 22 ဘူး • ပြည့်ရင် ဝယ်သူကို "ဒီနေ့ပြည့်ပြီ" ပြမယ်</div>
+          <div class="flex" style="margin-top:8px"><div class="field grow">ထုတ်နိုင်သည့်အရေအတွက်: <b>120</b></div><button class="btn sm" style="margin:0">သိမ်း</button></div>
+        </div>
+        <div class="lbl">ပို့သူမခွဲရသေးတဲ့ အော်ဒါ (၃)</div>
+        <div class="card">
+          <div class="shop-h"><div><b>ဗိုလ်ချုပ်လမ်း ၄၅</b><div class="meta">20L × 2</div></div><span class="tag t-warn">မခွဲရသေး</span></div>
+          <div class="meta" style="margin:6px 0 2px">ပို့သူရွေး:</div>
+          <span class="sel">ကိုဇော် (6)</span> <span class="tag t-blue" style="padding:6px 10px">ကိုမင်း (4)</span> <span class="tag t-blue" style="padding:6px 10px">မောင်သူ (9)</span>
+        </div>
+        <div class="card">
+          <div class="shop-h"><div><b>စည်ပင်လမ်း ၃၀</b><div class="meta">20L × 3</div></div><span class="tag t-warn">မခွဲရသေး</span></div>
+          <button class="btn sm ghost">ပို့သူရွေးမယ်</button><button class="btn sm ghost">အလိုအလျောက်ခွဲ</button>
+        </div>
+      </div>
+      <div class="nav"><div class="on"><span>📦</span>အော်ဒါ</div><div><span>🧑‍🔧</span>ပို့သူ</div><div><span>💵</span>လစာ</div><div><span>⚙️</span>Plan</div></div>
+    </div>
+    <div class="cap">၇။ Admin – ဘူးအရေအတွက် + အော်ဒါခွဲပေး</div>
+  </div>
+
+  <!-- A2 drivers -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့် • Admin</small><h3>ပို့သူများ (3 / 3)</h3></div>
+      <div class="body">
+        <div class="card">
+          <div class="flex"><div class="av">ဇ</div><div class="grow"><b>ကိုဇော်</b><div class="meta">09 111 222 333</div></div><span class="tag t-ok">အလုပ်ချိန်</span></div>
+          <div class="kpi" style="margin:8px 0 0"><div class="card" style="background:var(--bg)"><span class="meta">ဒီနေ့</span><b>32</b></div><div class="card" style="background:var(--bg)"><span class="meta">ဒီလ</span><b>610</b></div><div class="card" style="background:var(--bg)"><span class="meta">လစာ</span><b style="font-size:15px">ပုံသေ</b></div></div>
+        </div>
+        <div class="card">
+          <div class="flex"><div class="av">မ</div><div class="grow"><b>ကိုမင်း</b><div class="meta">09 444 555 666</div></div><span class="tag t-ok">အလုပ်ချိန်</span></div>
+          <div class="kpi" style="margin:8px 0 0"><div class="card" style="background:var(--bg)"><span class="meta">ဒီနေ့</span><b>21</b></div><div class="card" style="background:var(--bg)"><span class="meta">ဒီလ</span><b>455</b></div><div class="card" style="background:var(--bg)"><span class="meta">လစာ</span><b style="font-size:15px">ဘူးအလိုက်</b></div></div>
+        </div>
+        <div class="card">
+          <div class="flex"><div class="av">သ</div><div class="grow"><b>မောင်သူ</b><div class="meta">09 777 888 999</div></div><span class="tag t-off">ပိတ်ရက်</span></div>
+        </div>
+        <button class="btn lock">🔒 ပို့သူထပ်ထည့် (Plan တိုးပါ)</button>
+      </div>
+      <div class="nav"><div><span>📦</span>အော်ဒါ</div><div class="on"><span>🧑‍🔧</span>ပို့သူ</div><div><span>💵</span>လစာ</div><div><span>⚙️</span>Plan</div></div>
+    </div>
+    <div class="cap">၈။ Admin – ပို့သူစီမံခန့်ခွဲမှု</div>
+  </div>
+
+  <!-- A3 payroll -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့် • Admin</small><h3>လစာတွက်ချက်မှု – နိုဝင်ဘာ</h3></div>
+      <div class="body">
+        <div class="card">
+          <table class="t">
+            <tr><th>ပို့သူ</th><th class="r">ဘူး</th><th class="r">လစာ</th></tr>
+            <tr><td>ကိုဇော်<div class="meta">ပုံသေ</div></td><td class="r">610</td><td class="r"><b>250,000</b></td></tr>
+            <tr><td>ကိုမင်း<div class="meta">ဘူးလျှင် ၁၅၀</div></td><td class="r">455</td><td class="r"><b>68,250</b></td></tr>
+            <tr><td>မောင်သူ<div class="meta">ပုံသေ ၁၅၀,၀၀၀ + ဘူးလျှင် ၅၀</div></td><td class="r">398</td><td class="r"><b>169,900</b></td></tr>
+          </table>
+          <div class="total"><span>စုစုပေါင်း</span><span>488,150 ကျပ်</span></div>
+        </div>
+        <div class="note">ℹ️ App က လစာ <b>တွက်ပြ</b> ရုံပါ။ ငွေပေးပြီး "ပေးပြီး" လို့ ကိုယ်တိုင်မှတ်ပါ။</div>
+        <button class="btn" style="margin-top:12px">✅ ပေးပြီးမှတ်မယ်</button>
+        <button class="btn ghost">📄 Excel ထုတ်မယ်</button>
+      </div>
+      <div class="nav"><div><span>📦</span>အော်ဒါ</div><div><span>🧑‍🔧</span>ပို့သူ</div><div class="on"><span>💵</span>လစာ</div><div><span>⚙️</span>Plan</div></div>
+    </div>
+    <div class="cap">၉။ Admin – ပို့သူလစာ report</div>
+  </div>
+
+  <!-- A4 plan -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>မြတ်သုခ ရေသန့် • Admin</small><h3>Plan</h3></div>
+      <div class="body">
+        <div class="plan cur">
+          <div class="shop-h"><b>Free</b><span class="tag t-ok">လက်ရှိ</span></div>
+          <div class="meta">Admin ၁ • ပို့သူ ၁ ယောက်</div>
+          <div class="price" style="margin-top:4px">0 ကျပ်</div>
+        </div>
+        <div class="plan">
+          <div class="shop-h"><b>Standard</b></div>
+          <div class="meta">Admin ၁ • ပို့သူ ၃ ယောက်</div>
+          <div class="price" style="margin-top:4px">20,000 <span class="meta">/ လ</span></div>
+        </div>
+        <div class="plan">
+          <div class="shop-h"><b>Pro</b></div>
+          <div class="meta">Admin ၂ • ပို့သူ ၁၀ ယောက်</div>
+          <div class="price" style="margin-top:4px">50,000 <span class="meta">/ လ</span></div>
+        </div>
+        <div class="note">ဈေးနှုန်းက နမူနာပါ။ Plan တိုးချင်ရင် KBZPay / Wave ကနေ ငွေလွှဲပြီး screenshot ပို့ပါ။</div>
+        <button class="btn">Plan တိုးမယ်</button>
+      </div>
+      <div class="nav"><div><span>📦</span>အော်ဒါ</div><div><span>🧑‍🔧</span>ပို့သူ</div><div><span>💵</span>လစာ</div><div class="on"><span>⚙️</span>Plan</div></div>
+    </div>
+    <div class="cap">၁၀။ Admin – Plan / လစဉ်ကြေး</div>
+  </div>
+</div>
+
+<h2>🚲 ပို့သူ (Delivery Staff)</h2>
+<div class="row">
+
+  <!-- D1 today list -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>ကိုဇော် • မြတ်သုခ ရေသန့်</small><h3>ဒီနေ့ ပို့ရမယ့်စာရင်း</h3></div>
+      <div class="body">
+        <div class="kpi">
+          <div class="card"><span class="meta">ပို့ရန်</span><b>9</b></div>
+          <div class="card"><span class="meta">ပို့ပြီး</span><b>6</b></div>
+          <div class="card" style="background:var(--blue-l)"><span class="meta">ကားပေါ်တင်ရန်</span><b>14 ဘူး</b></div>
+        </div>
+        <div class="card">
+          <div class="flex"><div class="num">1</div><div class="grow"><b>ဗိုလ်ချုပ်လမ်း ၄၅</b><div class="meta">ကိုအောင်မြင့်</div></div><div class="big">×2</div></div>
+          <div class="hl">💬 ဂိတ်ပေါက်ကနေ ချထားပေးပါ။ ဘူးအလွတ် ၂ဘူး ပြန်ယူပါ။</div>
+          <div class="meta" style="margin-top:6px">💰 ကောက်ရန် 3,000 ကျပ် • 🫙 ပြန်ယူရန် ဘူးအလွတ် 2</div>
+        </div>
+        <div class="card">
+          <div class="flex"><div class="num">2</div><div class="grow"><b>စည်ပင်လမ်း ၁၂</b><div class="meta">ဒေါ်မြင့်</div></div><div class="big">×1</div></div>
+          <div class="meta" style="margin-top:6px">💰 ကြွေး (စာရင်းထဲမှတ်)</div>
+        </div>
+        <div class="card" style="opacity:.55">
+          <div class="flex"><div class="num" style="background:var(--ok)">✓</div><div class="grow"><b>အောင်မင်္ဂလာလမ်း ၇</b><div class="meta">ဦးသန်း • ပို့ပြီး</div></div><div class="big">×2</div></div>
+        </div>
+      </div>
+      <div class="nav"><div class="on"><span>📋</span>စာရင်း</div><div><span>🧾</span>မှတ်တမ်း</div><div><span>👤</span>ကျွန်ုပ်</div></div>
+    </div>
+    <div class="cap">၁၁။ ပို့သူ – ဒီနေ့စာရင်း (မှတ်ချက်ကို အရောင်နဲ့ပြ)</div>
+  </div>
+
+  <!-- D2 detail -->
+  <div>
+    <div class="phone">
+      <div class="top"><small>အော်ဒါ #1042</small><h3>ဗိုလ်ချုပ်လမ်း ၄၅</h3></div>
+      <div class="body">
+        <div class="card">
+          <div class="big">20L × 2 ဘူး</div>
+          <div class="meta">ကိုအောင်မြင့်</div>
+          <div class="hl">💬 ဂိတ်ပေါက်ကနေ ချထားပေးပါ။ ဘူးအလွတ် ၂ဘူး ပြန်ယူပါ။</div>
+          <button class="btn ghost">📞 09 123 456 789 ခေါ်မယ်</button>
+          <button class="btn ghost">🗺 လမ်းညွှန်ကြည့်မယ်</button>
+        </div>
+        <div class="card">
+          <b>ပို့ပြီးရင် မှတ်ပါ</b>
+          <div class="lbl">ငွေပေးပုံ</div>
+          <div class="flex"><span class="sel">ငွေသား 3,000</span><span class="tag t-blue" style="padding:6px 10px">ကြွေး</span></div>
+          <div class="lbl">ပြန်ယူခဲ့တဲ့ ဘူးအလွတ်</div>
+          <div class="stepper" style="margin:0"><button style="width:44px;height:44px;font-size:24px">−</button><b style="font-size:30px">2</b><button style="width:44px;height:44px;font-size:24px">+</button></div>
+        </div>
+        <button class="btn ok">📦 ပို့ပြီးပြီ</button>
+        <button class="btn bad">ပို့မရပါ (အကြောင်းပြချက်)</button>
+      </div>
+    </div>
+    <div class="cap">၁၂။ ပို့သူ – အော်ဒါအသေးစိတ် + မှတ်တမ်းတင်</div>
+  </div>
+</div>
+
+<script>
+  let n = 2; const price = 1500;
+  function chg(d){ n = Math.max(1, Math.min(20, n + d));
+    document.getElementById('q').textContent = n;
+    document.getElementById('tot').textContent = (n*price).toLocaleString() + ' ကျပ်'; }
+</script>
+
+</section>
+
+<section class="p">
+  <h2 class="ph"><small>၅။ ဆိုင်ပိုင်ရှင်အတွက် အကျိုးကျေးဇူး</small>ဘာတွေရမလဲ</h2>
+  <div class="grid">
+    <div class="g ok-box"><div class="ic">📈</div><b>ရောင်းအား ကိုယ်တိုင်မြင်</b><span>ဘယ်ရက်ရောင်းကောင်း၊ ဘယ်ဝယ်သူ အများဆုံး</span></div>
+    <div class="g ok-box"><div class="ic">🧾</div><b>မှားမှု လျော့</b><span>မှတ်ချက်၊ လိပ်စာ၊ ဘူးအရေအတွက် ရှင်းရှင်း</span></div>
+    <div class="g ok-box"><div class="ic">🙋</div><b>ပုံမှန်ဝယ်သူ တည်မြဲ</b><span>"ထပ်မှာမယ်" တစ်ချက်နှိပ်ရုံ</span></div>
+    <div class="g ok-box"><div class="ic">⚖️</div><b>ပို့သူစီမံရလွယ်</b><span>ဘယ်သူဘယ်နှဘူးပို့၊ လစာတွက်ပေး</span></div>
+  </div>
+  <div class="sample">⚠️ App က ဆိုင်ကို ဝယ်သူအသစ် အလိုအလျောက် ပို့ပေးမယ်လို့ အာမမခံပါဘူး။ ရပ်ကွက်ထဲ ဝယ်သူတွေ App သုံးလာမှသာ ရောင်းအားတိုးလာနိုင်တာမို့ အစပိုင်းမှာ ဆိုင်နဲ့အတူ ဝယ်သူတွေကို ဖိတ်ခေါ်ပေးမှာပါ။</div>
+</section>
+
+<section class="p">
+  <h2 class="ph"><small>၆။ ဈေးနှုန်း</small>အစမှာ အခမဲ့ စမ်းသုံးပါ</h2>
+  <table class="pr">
+    <tr><th>Plan</th><th>Admin</th><th>ပို့သူ</th><th>လစဉ်ကြေး (နမူနာ)</th></tr>
+    <tr><td><b>Free</b></td><td class="c">၁</td><td class="c">၁</td><td>0 ကျပ်</td></tr>
+    <tr><td><b>Standard</b></td><td class="c">၁</td><td class="c">၃</td><td>20,000 ကျပ်</td></tr>
+    <tr><td><b>Pro</b></td><td class="c">၂</td><td class="c">၁၀</td><td>50,000 ကျပ်</td></tr>
+  </table>
+  <ul class="ck" style="margin-top:12px">
+    <li>ဝယ်သူအတွက် <b>အမြဲအခမဲ့</b> (အော်ဒါတစ်ခုချင်းအတွက် ကော်မရှင် မကောက်ပါ)</li>
+    <li>Feature တွေက Plan အားလုံးမှာ တူညီ၊ ကွာတာက ပို့သူ/Admin အရေအတွက်ပဲ</li>
+    <li><b>ပထမ ၃ လ အားလုံးအခမဲ့</b> – ကြိုက်မှ Plan ရွေးပါ</li>
+  </ul>
+  <div class="sample">ℹ️ ဈေးနှုန်းတွေက နမူနာပါ၊ ပထမဆိုင်တွေနဲ့ ညှိနှိုင်းပြီး အတည်ပြုပါမယ်။ ငွေပေးချေမှုကို KBZPay / Wave ကနေ လွှဲပေးနိုင်ပါတယ်။</div>
+</section>
+
+<section class="p">
+  <h2 class="ph"><small>၇။ အစီအစဉ်</small>စမ်းသပ်ကာလ အချိန်ဇယား</h2>
+  <div class="tl">
+    <div><b>အပတ် ၁</b>ဆိုင်ပိုင်ရှင်တွေနဲ့ တွေ့ဆုံ၊ လိုအပ်ချက်စုစည်း</div>
+    <div><b>အပတ် ၂–၆</b>အခြေခံ App တည်ဆောက် (အော်ဒါ၊ ပို့သူ၊ ဆိုင် Admin)</div>
+    <div><b>အပတ် ၇–၈</b>ဆိုင် ၂–၃ ဆိုင်နဲ့ စမ်းသုံး၊ သင်ကြား</div>
+    <div><b>လ ၃–၄</b>ပြင်ဆင်မှုတွေလုပ်၊ ရောင်းအား/ကြွေးစာရင်း ထပ်ထည့်</div>
+  </div>
+  <div class="sample">အချိန်ဇယားက ခန့်မှန်းချက်ပါ၊ ဆိုင်တွေရဲ့ အကြံပြုချက်အပေါ် မူတည်ပြီး ပြောင်းလဲနိုင်ပါတယ်။</div>
+</section>
+
+<section class="p">
+  <h2 class="ph"><small>၈။ ကျွန်ုပ်တို့ ပူးပေါင်းလိုတာ</small>ဆိုင်ကို ဘာတွေလိုမလဲ</h2>
+  <ul class="ck">
+    <li>ရေသန့်ဆိုင်အမည်၊ ဖုန်းနံပါတ်၊ ပို့ပေးတဲ့ ရပ်ကွက်စာရင်း</li>
+    <li>ဘူးတစ်လုံး ရောင်းဈေး၊ ဒီနေ့ပို့နိုင်တဲ့ ဘူးအရေအတွက်</li>
+    <li>ပို့သူများရဲ့ အမည်၊ ဖုန်းနံပါတ် (ပို့သူတစ်ယောက်ချင်း App ထဲဝင်ဖို့)</li>
+    <li>ရက် ၃၀ ခန့် စမ်းသုံးပြီး ဖြစ်တာ၊ မဖြစ်တာ ပြောပြပေးဖို့</li>
+    <li>ရေသန့်ဆိုင်ရဲ့ <b>လုပ်ငန်းလိုင်စင်/FDA အမှတ်</b> (ဝယ်သူယုံကြည်မှုအတွက် ပြသနိုင်ဖို့၊ ရှိရင်)</li>
+  </ul>
+</section>
+
+<section class="p cta">
+  <h2 class="ph">စမ်းသပ်ကာလမှာ ပါဝင်ချင်ပါသလား?</h2>
+  <p style="text-align:center">ပထမဆိုင် ၂–၃ ဆိုင်ကို အခမဲ့ ဖွင့်ပေးပြီး ကိုယ်တိုင်လိုက်ပြသင်ပေးပါမယ်။ ရေလာပြီ ကို Frontix Technologies က ထုတ်လုပ်ပါတယ်။</p>
+  <div class="box">
+    👤 အမည်: ________________<br>
+    📞 ဖုန်း: ________________<br>
+    📍 ရပ်ကွက်: ________________
+  </div>
+</section>
+
+<footer>ရေလာပြီ (YayLarPyi) • Frontix Technologies<br>ဒီစာရွက်ကို Print / PDF အဖြစ် သိမ်းလို့ရပါတယ် • ပုံစံနမူနာသာ၊ အချက်အလက်တွေ အတည်ပြုမှ ပြောင်းလဲနိုင်</footer>
+</div>
+</body>
+</html>
